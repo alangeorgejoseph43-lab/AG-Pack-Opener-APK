@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<title>AG Pack Opener</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- LOADING -->
+  <section id="screen-loading" class="screen active">
+    <div class="bg-stadium"></div>
+    <div class="presents">AGJ Presents</div>
+    <div class="logo-big">
+      <div class="crown">&#9813;</div>
+      <div class="ag">AG</div>
+      <div class="po">PACK OPENER</div>
+    </div>
+    <div class="loadwrap"><div class="loadtxt" id="loadtxt">Loading...</div><div class="bar"><i id="loadbar"></i></div></div>
+  </section>
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen">
+    <div class="bg-stadium dim"></div>
+    <header class="topbar">
+      <div class="avatar"><span>AG</span></div>
+      <div class="who"><b id="pname">AG_Gamer</b><small>Lv. <span id="plevel">12</span></small><div class="xp"><i id="xpbar"></i></div></div>
+      <div class="spacer"></div>
+      <div class="cur"><span class="coin"></span><b id="coins">0</b><u data-go="store">+</u></div>
+      <div class="cur"><span class="gem"></span><b id="gems">0</b><u data-go="store">+</u></div>
+      <button class="ibtn" data-go="options" aria-label="Options">&#9881;</button>
+    </header>
+    <nav class="side">
+      <button class="navb active" data-go="home"><i>&#8962;</i>Home</button>
+      <button class="navb" data-go="packs"><i>&#127183;</i>Packs</button>
+      <button class="navb" data-go="players"><i>&#128101;</i>Players</button>
+      <button class="navb" data-go="rewards"><i>&#127873;</i>Rewards</button>
+      <button class="navb" data-go="store"><i>&#128722;</i>Store</button>
+    </nav>
+    <main class="hero">
+      <div class="hero-card" id="heroCard"></div>
+      <div class="hero-logo">
+        <div class="crown">&#9813;</div><div class="ag">AG</div><div class="po">PACK OPENER</div>
+        <button class="cta" id="openMain">OPEN PACK &#9654;</button>
+      </div>
+    </main>
+    <footer class="tiles">
+      <button class="tile" data-go="rewards"><i>&#127873;</i><span><b>Daily Rewards</b><small id="dailyTimer">--:--:--</small></span></button>
+      <button class="tile purple" data-go="store"><i>&#9733;</i><span><b>Special Pack</b><small>Limited Time!</small></span></button>
+      <button class="tile" data-go="players"><i>&#127942;</i><span><b>Events</b><small>Play Now!</small></span></button>
+    </footer>
+  </section>
+
+  <!-- PACKS / STORE / PLAYERS / REWARDS (generic panel screens) -->
+  <section id="screen-packs" class="screen panel"><div class="bg-stadium dim"></div>
+    <div class="phead"><button class="back" data-go="home">&#10094;</button><h2>Packs</h2><div class="spacer"></div><div class="cur"><span class="coin"></span><b class="coinsv">0</b></div><div class="cur"><span class="gem"></span><b class="gemsv">0</b></div></div>
+    <div class="pbody"><div class="packrow" id="packList"></div></div>
+  </section>
+  <section id="screen-store" class="screen panel"><div class="bg-stadium dim"></div>
+    <div class="phead"><button class="back" data-go="home">&#10094;</button><h2>Store</h2><div class="spacer"></div><div class="cur"><span class="coin"></span><b class="coinsv">0</b></div><div class="cur"><span class="gem"></span><b class="gemsv">0</b></div></div>
+    <div class="pbody"><div class="packrow" id="storeList"></div></div>
+  </section>
+  <section id="screen-players" class="screen panel"><div class="bg-stadium dim"></div>
+    <div class="phead"><button class="back" data-go="home">&#10094;</button><h2>Players <small id="colcount"></small></h2><div class="spacer"></div></div>
+    <div class="pbody"><div class="grid" id="collection"></div></div>
+  </section>
+  <section id="screen-rewards" class="screen panel"><div class="bg-stadium dim"></div>
+    <div class="phead"><button class="back" data-go="home">&#10094;</button><h2>Daily Rewards</h2><div class="spacer"></div></div>
+    <div class="pbody center">
+      <div class="reward"><div class="giant">&#127873;</div><h3>Daily Gift</h3><p>2,000 Coins + 20 Gems + 1 Bronze Pack</p><button class="cta" id="claimBtn">CLAIM</button><small id="claimInfo"></small></div>
+    </div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section id="screen-options" class="screen panel"><div class="bg-stadium dim"></div>
+    <div class="optbox">
+      <div class="opthead"><span>&#9881;</span><h2>Options</h2><button class="x" data-go="home">&#10005;</button></div>
+      <div class="optbody">
+        <div class="optnav">
+          <button class="on" data-tab="game">&#127918; Game Settings</button>
+          <button data-tab="sound">&#128266; Sound</button>
+          <button data-tab="graphics">&#128421; Graphics</button>
+          <button data-tab="lang">&#127760; Language</button>
+          <button data-tab="about">&#8505; About</button>
+        </div>
+        <div class="optpane">
+          <div class="row"><label>Music</label><input type="range" id="optMusic" min="0" max="100"><em id="vMusic">80%</em></div>
+          <div class="row"><label>SFX</label><input type="range" id="optSfx" min="0" max="100"><em id="vSfx">80%</em></div>
+          <div class="row"><label>Graphics Quality</label><div class="seg" id="optGfx"><button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button></div></div>
+          <div class="row"><label>Language</label><select id="optLang"><option>English</option><option>മലയാളം</option><option>हिन्दी</option><option>தமிழ்</option></select></div>
+          <div class="row"><label>Vibration</label><div class="seg" id="optVib"><button data-v="off">Off</button><button data-v="on">On</button></div></div>
+          <div class="about" id="aboutBox">AG Pack Opener v1.0<br>Created by AGJ</div>
+          <div class="actions"><button class="ghost" id="optReset">&#8635; Reset</button><button class="cta sm" id="optSave">&#10003; Save</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACK OPENING OVERLAY -->
+  <section id="screen-open" class="screen">
+    <button class="skip" id="skipBtn">Skip &#9654;|</button>
+    <div class="openhint" id="openHint">Tap the pack to open</div>
+    <div class="tapcont" id="tapCont">Tap to Continue</div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="rotate">Rotate your phone to landscape</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

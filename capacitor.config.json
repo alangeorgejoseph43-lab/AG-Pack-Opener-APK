@@ -1,0 +1,9 @@
+{
+	"appId": "com.agj.packopener",
+	"appName": "AG Pack Opener",
+	"webDir": "www",
+	"backgroundColor": "#050816",
+	"android": {
+		"allowMixedContent": false
+	}
+}
